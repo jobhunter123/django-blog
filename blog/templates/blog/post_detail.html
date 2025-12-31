@@ -1,0 +1,28 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+{{ post.title }}
+{% endblock %}
+
+{% block content %}
+
+<article class="post-detail">
+
+    <h1>{{ post.title }}</h1>
+
+    <p class="post-date">
+        Published on {{ post.created_at|date:"M d, Y" }}
+    </p>
+
+    <div class="post-content">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <p>
+        <a href="{% url 'post_list' %}">← Back to all posts</a>
+    </p>
+
+</article>
+
+{% endblock %}
+
